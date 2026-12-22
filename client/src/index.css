@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+/* ================================================================
+   Дизайн-система «Нічна сцена»
+   Глибокий темно-синій фон зі світлом прожекторів, холодне крижане сяйво,
+   тепле золоте світло і напівпрозорі «скляні» панелі з розмиттям.
+   ================================================================ */
+@theme {
+  --font-wide: "Unbounded", system-ui, sans-serif;     /* логотип і величезні написи */
+  --font-display: "Oswald", "Arial Narrow", sans-serif; /* заголовки: вузькі, великими літерами */
+  --font-sans: "Manrope", system-ui, sans-serif;        /* основний текст */
+
+  --color-ink: #EEF1F8;        /* основний текст */
+  --color-ink-soft: #C2C9DA;   /* другорядний текст */
+  --color-muted: #8D96AD;      /* підписи */
+  --color-paper: #060912;      /* тло сторінки; також темний текст на світлих кнопках */
+  --color-card: rgb(255 255 255 / 0.055); /* напівпрозора поверхня */
+  --color-surface: #0F1729;    /* суцільна поверхня: модальні вікна, підказки, списки */
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-accent: #F0C27B;     /* тепле світло прожектора — головний акцент */
+  --color-accent-deep: #C99550;
+  --color-gold: #F0C27B;
+  --color-ice: #9EC5FF;        /* холодне сяйво */
+  --color-teal: #0F1A30;       /* глибокий синій для великих блоків */
+  --color-teal-deep: #0A1222;
+  --color-ok: #5FD4A0;
+  --color-warn: #F5B861;
+  --color-danger: #FF7A7A;
+  --color-held: rgb(255 255 255 / 0.13);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 32px;
+}
+
+:root { color-scheme: dark; }
+
+html { background: var(--color-paper); color: var(--color-ink); }
+
+/* Тло — не однотонне: два м'які джерела світла (холодне згори зліва, тепле знизу справа) */
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  background:
+    radial-gradient(70vw 60vh at 8% -10%, rgb(110 150 230 / 0.22), transparent 60%),
+    radial-gradient(60vw 60vh at 100% 105%, rgb(240 180 110 / 0.13), transparent 60%),
+    radial-gradient(50vw 40vh at 60% 40%, rgb(60 80 140 / 0.12), transparent 70%),
+    var(--color-paper);
+  background-attachment: fixed;
+}
+
+/* Плівкове «зерно» поверх усього — як на кінематографічних референсах */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+select option { background: var(--color-surface); color: var(--color-ink); }
+::selection { background: rgb(240 194 123 / 0.35); }
+
+/* Мітка розділу: «/ АФІША» */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.eyebrow::before { content: "/ "; color: var(--color-accent); font-weight: 700; }
+.eyebrow-light { color: rgb(255 255 255 / 0.75); }
+.eyebrow-light::before { color: var(--color-accent); }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* ---------- Скло ---------- */
+
+/* Напівпрозора панель з розмиттям того, що під нею, тонкою світлою рамкою і відблиском згори */
+.glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.03));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 60px -40px rgb(0 0 0 / 0.9);
+}
+/* Щільніше скло: для панелей поверх яскравих зображень */
+.glass-strong {
+  background: linear-gradient(180deg, rgb(28 38 64 / 0.78), rgb(12 18 34 / 0.72));
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 40px 80px -40px rgb(0 0 0 / 0.9);
+}
+
+/* Текст, що «світиться» згори вниз — як напис EVEREST на референсі */
+.text-glow-fade {
+  background: linear-gradient(180deg, #ffffff 0%, rgb(255 255 255 / 0.85) 35%, rgb(158 197 255 / 0.35) 75%, rgb(158 197 255 / 0.05) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Перфорація квитка: вертикальна (між основою і корінцем) і горизонтальна */
+.perforation {
+  background-image: radial-gradient(circle, var(--color-paper) 4px, transparent 4.5px);
+  background-size: 2px 14px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+.perforation-h {
+  height: 2px;
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.3) 50%, transparent 50%);
+  background-size: 10px 2px;
+}
+
+/* ---------- Сцена на головній ---------- */
+
+/* Промінь прожектора: м'який світлий конус, що повільно хитається.
+   Обгортка розмиває (filter), а вкладений елемент задає форму конуса (clip-path) —
+   так краї променя виходять м'якими, а не різкими. */
+.beam {
+  position: absolute;
+  top: -12%;
+  width: 20%;
+  height: 125%;
+  transform-origin: 50% 0;
+  filter: blur(22px);
+  mix-blend-mode: screen;
+  animation: beam-sway var(--dur, 14s) ease-in-out infinite alternate;
+}
+.beam > i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(200 222 255 / 0.5), rgb(160 195 255 / 0.1) 55%, transparent 85%);
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+}
+.beam.warm > i { background: linear-gradient(180deg, rgb(255 222 170 / 0.55), rgb(240 190 120 / 0.12) 55%, transparent 85%); }
+@keyframes beam-sway {
+  from { transform: rotate(calc(var(--angle, 0deg) - 7deg)); opacity: 0.7; }
+  to   { transform: rotate(calc(var(--angle, 0deg) + 7deg)); opacity: 1; }
+}
+
+/* Пилинки в променях — повільно спливають угору */
+.dust {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.8);
+  animation: dust-float var(--dur, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+@keyframes dust-float {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: var(--o, 0.7); }
+  85% { opacity: var(--o, 0.7); }
+  100% { transform: translate(var(--dx, 20px), -160px); opacity: 0; }
+}
+
+/* Великі розмиті плями світла на тлі, що дуже повільно дрейфують */
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  animation: blob-drift var(--dur, 22s) ease-in-out infinite alternate;
+}
+@keyframes blob-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(var(--dx, 60px), var(--dy, 40px)) scale(1.15); }
+}
+
+/* ---------- Рух ---------- */
+
+/* Блоки плавно з'являються під час прокручування (клас додає компонент Reveal) */
+.reveal { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1), filter 0.9s; }
+.reveal.is-visible { opacity: 1; transform: none; filter: none; }
+
+/* Великий напис виїжджає знизу при завантаженні сторінки */
+@keyframes rise-in { from { transform: translateY(105%); opacity: 0; } to { transform: none; opacity: 1; } }
+.rise-in { animation: rise-in 1.3s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Рядок, що біжить */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Місця в залі з'являються хвилею від сцени */
+@keyframes seat-in { from { opacity: 0; transform: translateY(-6px) scale(0.4); } to { opacity: 1; transform: none; } }
+.seat-in { animation: seat-in 0.45s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Стрілка в кнопці зсувається при наведенні */
+.arrow-nudge { transition: transform 0.3s cubic-bezier(.2,.8,.2,1); }
+:is(a, button):hover > .arrow-nudge, .group:hover .arrow-nudge { transform: translateX(4px); }
+
+/* Нове повідомлення в живій стрічці виїжджає знизу */
+@keyframes ticker-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Місце, яке щойно змінило статус у реальному часі */
+@keyframes seat-pulse { 0% { transform: scale(1.5); } 100% { transform: scale(1); } }
+.seat-changed { animation: seat-pulse 0.4s ease-out; }
+
+/* Елемент «вискакує» з легким пружинним ефектом */
+@keyframes pop-in { 0% { opacity: 0; transform: scale(.85) rotate(-3deg); } 70% { transform: scale(1.03) rotate(.5deg); } 100% { opacity: 1; transform: none; } }
+.pop-in { animation: pop-in 0.9s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Квиток «друкується»: виїжджає з прорізу після оплати */
+@keyframes ticket-print { from { transform: translateY(-100%); } to { transform: none; } }
+.ticket-print { animation: ticket-print 1.6s cubic-bezier(.3,.7,.2,1) 0.2s both; }
+
+/* Іскри навколо квитка після оплати */
+.sparks span {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+  opacity: 0;
+  animation: spark 1.4s cubic-bezier(.2,.7,.2,1) calc(1.2s + var(--i) * 0.03s) both;
+}
+.sparks span:nth-child(3n) { background: var(--color-ice); box-shadow: 0 0 10px var(--color-ice); }
+@keyframes spark {
+  0% { opacity: 1; transform: translate(-50%, -50%) rotate(calc(var(--i) * 25.7deg)) translateX(0); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(calc(var(--i) * 25.7deg)) translateX(190px); }
+}
+
+
+/* ---------- Сцена входу: скляна арка й об'ємний квиток ---------- */
+.auth-arch {
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.03) 60%, rgb(255 255 255 / 0.01));
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 40px 80px -30px rgb(0 0 0 / 0.9);
+}
+.auth-ticket-float { animation: auth-float 7s ease-in-out infinite; transform-style: preserve-3d; }
+@keyframes auth-float { 50% { translate: 0 -12px; } }
+.auth-ticket {
+  --w: 210px; --h: 340px;
+  position: relative; width: var(--w); height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(8deg - var(--ty, 0) * 10deg)) rotateY(calc(-16deg + var(--tx, 0) * 18deg)) rotateZ(-4deg);
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+/* Виїмки перфорації по боках — однакова маска для лицьового боку й шарів товщини */
+.auth-ticket-face, .auth-ticket-layer, .auth-ticket-sheen {
+  position: absolute; inset: 0; border-radius: 18px;
+  -webkit-mask: radial-gradient(circle 11px at 0 68%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 11px at 100% 68%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 11px at 0 68%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 11px at 100% 68%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.auth-ticket-layer { background: linear-gradient(160deg, #E9EDF4, #9AA3B4); }
+.auth-ticket-face {
+  display: flex; flex-direction: column; padding: 18px 18px 16px;
+  color: #0B1020;
+  background:
+    radial-gradient(120% 70% at 20% 0%, rgb(255 255 255 / 0.9), transparent 60%),
+    linear-gradient(160deg, #F6F8FC 0%, #D9DEE8 45%, #AEB6C5 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), inset 0 -20px 40px -20px rgb(20 30 60 / 0.35);
+}
+.auth-ticket-tear { margin: auto -18px 14px; border-top: 1.5px dashed rgb(11 16 32 / 0.35); }
+.auth-ticket-sheen {
+  pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.9) 46%, rgb(201 149 80 / 0.5) 52%, transparent 66%);
+  background-size: 250% 100%;
+  background-position: calc(60% - var(--tx, 0) * 40%) 0;
+  transition: background-position .7s cubic-bezier(.2,.8,.2,1);
+}
+.auth-ticket-shadow {
+  position: absolute; left: 10%; right: 10%; bottom: -46px; height: 30px; border-radius: 50%;
+  background: rgb(0 0 0 / 0.75); filter: blur(18px); transform: translateZ(-60px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seat-changed, .rise-in, .seat-in, .marquee-track, .pop-in, .ticket-print, .beam, .dust, .glow-blob, .auth-ticket-float { animation: none; }
+  .dust, .sparks { display: none; }
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* Друк квитка: світле тло й чорний текст, без декоративних шарів */
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  body::before { display: none; }
+  .glass, .glass-strong { background: #fff !important; backdrop-filter: none !important; box-shadow: none !important; border-color: #ccc !important; color: #000 !important; }
+}
